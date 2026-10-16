@@ -27,48 +27,43 @@ class ExtratorAgrotis:
         else:
             print(f"\nErro. Texto bruto retornado pelo servidor:\n{resposta.text}")
 
-    def busca_estados(self, limite_pagina=100):
-        estados = []
+    def _buscar_paginado(self, endpoint, param_pagina='pagina', param_limite='limite', limite_pagina=100,
+                         params_extra=None):
+        dados_totais = []
         pagina_atual = 1
 
         while True:
             parametros = {
-                'c': 'uf',
-                'p': pagina_atual,
-                'limite': limite_pagina
+                param_pagina: pagina_atual,
+                param_limite: limite_pagina
             }
-            dados = self.requisicao("/core/api/estados", parametros=parametros)
+            if params_extra:
+                parametros.update(params_extra)
 
-            if dados == None:
+            resposta = self.requisicao(endpoint, parametros=parametros)
+            if resposta is None:
                 break
 
-            registros = dados.get('registros', [])
-            if registros == []:
+            registros = resposta.get('registros') or resposta.get('content') or []
+            if not registros:
                 break
-            estados.extend(registros)
+
+            dados_totais.extend(registros)
             pagina_atual += 1
-        return estados
 
-    def busca_romaneios(self, limite_pagina=100):
-        romaneios = []
-        pagina_atual = 1
+        return dados_totais
 
-        while True:
-            parametros = {
-                'pagina': pagina_atual,
-                'limite': limite_pagina
-            }
-            dados = self.requisicao("/arm/api/romaneios", parametros=parametros)
+    def busca_estados(self):
+        return self._buscar_paginado("/core/api/estados", param_pagina='p', params_extra={'c': 'uf'})
 
-            if dados == None:
-                break
+    def busca_safras(self):
+        return self._buscar_paginado("/core/api/safras", param_pagina='p')
 
-            registros = dados.get('registros', [])
-            if registros == []:
-                break
-            romaneios.extend(registros)
-            pagina_atual += 1
-        return romaneios
+    def busca_romaneios(self):
+        return self._buscar_paginado("/arm/api/romaneios", param_pagina='pagina', param_limite='limite')
+
+    def busca_beneficiamentos(self, id_empresa, id_safra):
+        return self._buscar_paginado("/uba/api/beneficiamentos", param_pagina='page', param_limite='size', params_extra={'idEmpresa': id_empresa, 'idSafra': id_safra})
 
 
 
