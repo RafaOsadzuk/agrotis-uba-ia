@@ -1,11 +1,15 @@
 from src.extractor import ExtratorAgrotis
+from src.database import BancoDeDados
 
-# Instancia a classe que lê as variáveis do .env
-extrator = ExtratorAgrotis()
+teste = ExtratorAgrotis()
+banco = BancoDeDados("data/teste.db")
+estados = teste.busca_estados()
 
-# Executa o método paginado
-lista_estados = extrator.busca_estados()
+# Usando a função nativa len()
+print(f"Total de estados extraídos: {len(estados)}")
 
-print(f"\nSucesso! Total de estados extraídos: {len(lista_estados)}")
-print("Amostra dos dois primeiros registros:")
-print(lista_estados[:2])
+banco.salvar_estados(estados)
+print("Dados salvos no banco com sucesso!")
+
+romaneios = teste.busca_romaneios()
+print(f"Total de romaneios: {len(romaneios)}")

@@ -48,3 +48,27 @@ class ExtratorAgrotis:
             estados.extend(registros)
             pagina_atual += 1
         return estados
+
+    def busca_romaneios(self, limite_pagina=100):
+        romaneios = []
+        pagina_atual = 1
+
+        while True:
+            parametros = {
+                'pagina': pagina_atual,
+                'limite': limite_pagina
+            }
+            dados = self.requisicao("/arm/api/romaneios", parametros=parametros)
+
+            if dados == None:
+                break
+
+            registros = dados.get('registros', [])
+            if registros == []:
+                break
+            romaneios.extend(registros)
+            pagina_atual += 1
+        return romaneios
+
+
+
