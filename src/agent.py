@@ -1,10 +1,18 @@
 from google import genai
 from google.genai import types
 from src.config import TOkEN_IA
+import time
 
 class AgenteIA:
     def __init__(self):
         self.client = genai.Client(api_key=TOkEN_IA)
+
+        self.modelos_disponiveis = [
+            "gemini-3.6-flash",
+            "gemini-3.5-flash-lite",
+            "gemini-3.8-flash",
+            "gemini-3.1-flash-lite"
+        ]
 
         self.instrucoes_sistema = """
                 Você é um assistente de banco de dados especializado em SQLite para o sistema agrícola Agrotis.
@@ -15,6 +23,14 @@ class AgenteIA:
                 - Quando for filtrar por colunas de texto (como nome de produtor, fazenda ou propriedade), utilize SEMPRE a cláusula `LIKE '%termo%'` ao invés de `=`.
                 - Converta tudo para letras maiúsculas usando a função `UPPER()` tanto na coluna quanto no texto da busca, garantindo que não haverá problemas com case-sensitive. Exemplo: UPPER(nome_produtor) LIKE UPPER('%Ariel%')
                 
+                Regra para conversas informais:
+                - Se a mensagem do utilizador for apenas uma saudação ou cumprimento (ex: "Boa tarde", "Olá", "Tudo bem?"), responda estritamente com o texto: SEM_SQL
+                
+                Regras Importantes de Mapeamento de Colunas:
+                - "Beneficiamento" refere-se às colunas `nome_beneficiamento` ou `id_beneficiamento`. NÃO confunda com `nome_produtor`.
+                - Quando o usuário perguntar qual registro/beneficiamento teve a "maior" ou "menor" quantidade, NUNCA retorne apenas o nome ou apenas a quantidade. Selecione TANTO o nome/identificação QUANTO a coluna de quantidade na mesma query.
+                - Exemplo de busca por maior quantidade: 
+                SELECT nome_beneficiamento, nome_produtor, quantidadeRolinhos FROM BENEFICIAMENTOS ORDER BY quantidadeRolinhos DESC LIMIT 1
                 Aqui está o schema do banco de dados:
 
                 CREATE TABLE IF NOT EXISTS ESTADOS (
@@ -77,29 +93,69 @@ class AgenteIA:
                 );
                  """
 
+    def traduzir_para_sql(self, pergunta_usuario):
+        for modelo in self.modelos_disponiveis:
+            for tentativa in range(3):
+                try:
+                    resposta = self.client.models.generate_content(
+                        model=modelo,
+                        contents=pergunta_usuario,
+                        config=types.GenerateContentConfig(
+                            system_instruction=self.instrucoes_sistema,
+                            temperature=0.0
+                        )
+                    )
+                    print(f"✅ SQL gerado com sucesso pelo modelo: {modelo}")
+                    return resposta.text.strip()
+                except Exception as e:
+                    # Se atingir a cota (429), avisa no console e faz break para ir ao PRÓXIMO modelo
+                    if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+                        print(f"⚠️ Cota esgotada para {modelo}. Alternando modelo...")
+                        break
+
+                    # Se for instabilidade (503), aguarda e tenta novamente no mesmo modelo
+                    if "503" in str(e) or "UNAVAILABLE" in str(e):
+                        time.sleep(2 * (tentativa + 1))
+                        continue
+
+                    raise e
+
+        # Só atinge esta linha se TODOS os modelos do loop falharem
+        raise Exception("Todas as cotas de modelos foram excedidas ou estão indisponíveis no momento.")
+
     def gerar_resposta_natural(self, pergunta, query_sql, resultado_db):
         prompt_resposta = f"""
         Você é um assistente virtual de dados agrícolas da Agrotis.
-        
+
         Pergunta do usuário: "{pergunta}"
         SQL executado: "{query_sql}"
         Resultado bruto do banco de dados: {resultado_db}
-        
+
         Sua tarefa:
         1. Formule uma resposta clara, amigável e direta respondendo à pergunta do usuário baseada APENAS no resultado do banco.
         2. Se o resultado for vazio, [(None,)], ou 0, responda educadamente que não foram encontrados registros para esta busca.
         3. NUNCA mostre o código SQL para o usuário nesta resposta final.
         """
 
+        for modelo in self.modelos_disponiveis:
+            for tentativa in range(3):
+                try:
+                    resposta = self.client.models.generate_content(
+                        model=modelo,
+                        contents=prompt_resposta,
+                        config=types.GenerateContentConfig(temperature=0.4)
+                    )
+                    print(f"✅ Resposta gerada com sucesso pelo modelo: {modelo}")
+                    return resposta.text.strip()
+                except Exception as e:
+                    if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+                        print(f"⚠️ Cota esgotada para {modelo}. Alternando modelo...")
+                        break
 
-    def traduzir_para_sql(self, pergunta_usuario):
-        resposta = self.client.models.generate_content(
-            model="gemini-3.6-flash",
-            contents=pergunta_usuario,
-            config=types.GenerateContentConfig(
-                system_instruction=self.instrucoes_sistema,
-                temperature=0.0
-            )
-        )
+                    if "503" in str(e) or "UNAVAILABLE" in str(e):
+                        time.sleep(2 * (tentativa + 1))
+                        continue
 
-        return resposta.text.strip()
+                    raise e
+
+        return "Não foi possível formatar a resposta no momento devido à limitação de cota dos modelos."
