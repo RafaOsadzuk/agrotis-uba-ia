@@ -1,12 +1,15 @@
 from src.agent import AgenteIA
+from src.dashboard import Dashboard
 import streamlit as st
 import sqlite3 as sql
+
 
 class Main:
     def __init__(self, titulo):
         self.agente = AgenteIA()
         self.caminho_banco = "data/teste.db"
         self.titulo = titulo
+        self.dashboard = Dashboard()
 
     def renderizar(self):
         st.title(self.titulo)
@@ -39,6 +42,12 @@ class Main:
                             # executa a query no banco
                             cursor.execute(query_sql)
                             resultado_bruto = cursor.fetchall()
+
+                            #construindo dashboards ou KPIs caso necessário.
+                            colunas = [desc[0] for desc in cursor.description] if cursor.description else []
+
+                            self.dashboard.exibir(resultado_bruto, colunas)
+
                             conexao.close()
 
                             # gera a resposta explicativa para o usuário

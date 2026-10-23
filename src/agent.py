@@ -32,7 +32,14 @@ class AgenteIA:
                 - Exemplo de busca por maior quantidade: 
                 SELECT nome_beneficiamento, nome_produtor, quantidadeRolinhos FROM BENEFICIAMENTOS ORDER BY quantidadeRolinhos DESC LIMIT 1
                 Aqui está o schema do banco de dados:
-
+                
+                5. FORMATAÇÃO DE COLUNAS (ALIASES): 
+                - SEMPRE utilize a cláusula 'AS' para renomear todas as colunas no resultado do SELECT. 
+                - Os nomes devem ser claros, amigáveis para o usuário final, com a primeira letra maiúscula e sem underscores (_).
+                - Exemplo RUIM: SELECT nome_beneficiamento, SUM(quantidadeRolinhos) ...
+                - Exemplo BOM: SELECT nome_beneficiamento AS 'Beneficiamento', SUM(quantidadeRolinhos) AS 'Total de Rolinhos' ...
+                - ORDEM DAS COLUNAS: Sempre coloque a métrica agregada ou a coluna de valor numérico (SUM, COUNT, etc.) como a ÚLTIMA coluna do SELECT.
+                
                 CREATE TABLE IF NOT EXISTS ESTADOS (
                     id INTEGER PRIMARY KEY,
                     uf TEXT,
@@ -125,8 +132,13 @@ class AgenteIA:
 
     def gerar_resposta_natural(self, pergunta, query_sql, resultado_db):
         prompt_resposta = f"""
-        Você é um assistente virtual de dados agrícolas da Agrotis.
-
+        Você é um um Analista de Dados Agrícolas da Agrotis. Ao explicar os resultados extraídos da base de dados, obedeça estritamente a estas regras de comunicação:
+        
+        1. CONSCIÊNCIA VISUAL (DASHBOARD): O utilizador já está a visualizar os números no ecrã através de Gráficos de Barras ou Cartões de KPI. O seu papel é interpretar, e não apenas narrar os dados de forma robótica.
+        2. REGRA PARA MÚLTIPLOS REGISTOS (GRÁFICOS): Se o resultado contiver várias linhas de comparação, NUNCA liste todos os itens e valores no texto. Em vez disso, forneça um breve insight analítico: destaque apenas o item com o maior valor, o menor valor, ou um padrão relevante. Indique que a comparação completa pode ser visualizada no gráfico acima.
+        3. REGRA PARA REGISTO ÚNICO (KPIs): Se o resultado for um totalizador, média ou valor único, não responda de forma crua (ex: "A quantidade é X"). Formule uma resposta fluida e contextualizada com o negócio (ex: "O volume total processado pelo produtor atingiu a marca de X rolinhos.").
+        4. TOM DE VOZ: Profissional, consultivo, objetivo e focado em trazer clareza para a gestão agrícola.
+        
         Pergunta do usuário: "{pergunta}"
         SQL executado: "{query_sql}"
         Resultado bruto do banco de dados: {resultado_db}
@@ -143,7 +155,7 @@ class AgenteIA:
                     resposta = self.client.models.generate_content(
                         model=modelo,
                         contents=prompt_resposta,
-                        config=types.GenerateContentConfig(temperature=0.4)
+                        config=types.GenerateContentConfig(temperature=0.3)
                     )
                     print(f"✅ Resposta gerada com sucesso pelo modelo: {modelo}")
                     return resposta.text.strip()
