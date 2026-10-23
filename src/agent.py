@@ -13,7 +13,7 @@ class AgenteIA:
             "gemini-3.8-flash",
             "gemini-3.1-flash-lite"
         ]
-
+        # instruções para a IA gerar a consulta
         self.instrucoes_sistema = """
                 Você é um assistente de banco de dados especializado em SQLite para o sistema agrícola Agrotis.
                 Sua única função é receber uma pergunta em linguagem natural e retornar EXCLUSIVAMENTE a query SQL correspondente.
@@ -101,9 +101,13 @@ class AgenteIA:
                  """
 
     def traduzir_para_sql(self, pergunta_usuario):
+        # itera sobre os modelos de ia que deixei disponivel para uso.
         for modelo in self.modelos_disponiveis:
+            #realiza apenas 3 tentativas, para não exceder os tokens
             for tentativa in range(3):
+
                 try:
+                    # configurações da IA para realizar a resposta
                     resposta = self.client.models.generate_content(
                         model=modelo,
                         contents=pergunta_usuario,
@@ -131,6 +135,7 @@ class AgenteIA:
         raise Exception("Todas as cotas de modelos foram excedidas ou estão indisponíveis no momento.")
 
     def gerar_resposta_natural(self, pergunta, query_sql, resultado_db):
+        # prompt com os detalhes das respostas
         prompt_resposta = f"""
         Você é um um Analista de Dados Agrícolas da Agrotis. Ao explicar os resultados extraídos da base de dados, obedeça estritamente a estas regras de comunicação:
         
@@ -148,10 +153,12 @@ class AgenteIA:
         2. Se o resultado for vazio, [(None,)], ou 0, responda educadamente que não foram encontrados registros para esta busca.
         3. NUNCA mostre o código SQL para o usuário nesta resposta final.
         """
-
+        # intera sobre os modelos que disponibilizei ao uso
         for modelo in self.modelos_disponiveis:
+        # faz 3 tentativas para não exceder uso de token
             for tentativa in range(3):
                 try:
+                    # configurações da IA para realizar a resposta
                     resposta = self.client.models.generate_content(
                         model=modelo,
                         contents=prompt_resposta,

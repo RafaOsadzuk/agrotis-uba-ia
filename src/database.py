@@ -2,17 +2,19 @@ import sqlite3 as sql
 
 class BancoDeDados:
 
-    def __init__(self, caminho_banco="data/agrotis.db"):
+    def __init__(self, caminho_banco):
         self.caminho_banco = caminho_banco
         self.criar_tabelas()
-
+    # cria o banco de dados
     def _conectar_banco(self):
         return sql.connect(self.caminho_banco)
 
     def criar_tabelas(self):
+        # conecta no banco criado
         conn = self._conectar_banco()
         cursor = conn.cursor()
 
+        # cria as tabelas do banco
         schema_sql = """
                 CREATE TABLE IF NOT EXISTS ESTADOS (
                     id INTEGER PRIMARY KEY,
@@ -73,16 +75,19 @@ class BancoDeDados:
                     rolinhos_consumidos INTEGER             
                 );
                 """
+
+        # executa e commita a criação das tabelas.
         cursor.executescript(schema_sql)
         conn.commit()
+        #fecha conexao
         conn.close()
 
     def salvar_dados(self, lista_estados=None, lista_romaneios=None, lista_safras=None, lista_beneficiamentos=None, lista_empresas=None):
         conn = self._conectar_banco()
         cursor = conn.cursor()
-
+        # padronização de datas
         fmt_data = lambda v: v[:10] if v else None
-
+        # inicia execução de inserts nas tabelas para alimentar.
         # 1. ESTADOS
         if lista_estados:
             inserir_estados = [

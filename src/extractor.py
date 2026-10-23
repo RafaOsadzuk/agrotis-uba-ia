@@ -4,15 +4,21 @@ from src.config import TOKEN, URL_BASE
 
 class ExtratorAgrotis:
     def __init__(self):
+        # Configuração da base da URL e credenciais de acesso via Header
         self.URL_BASE = URL_BASE
         self.headers = {
             'X-AUTH-TOKEN': TOKEN,
             'Content-Type': 'application/json'
         }
-
+        # Tempo de pausa padrão entre requisições bem-sucedidas para evitar sobrecarga
         self.atraso_requisicao = 0.25
 
     def requisicao(self, endpoint, parametros=None, tentativas=3, pausa=3):
+        """
+         Executa uma requisição HTTP GET genérica com sistema de tentativas (retry).
+        Lida automaticamente com instabilidades no servidor (erros 5xx) e falhas de conexão.
+        """
+
         url_completa = f"{self.URL_BASE}{endpoint}"
 
         for tentativa in range(1, tentativas + 1):
@@ -20,10 +26,10 @@ class ExtratorAgrotis:
                 resposta = requests.get(
                     url_completa, params=parametros, headers=self.headers, timeout=60
                 )
-
+                # Sucesso: Retorna o payload convertido para dicionário/lista Python
                 if resposta.status_code == 200:
                     return resposta.json()
-
+                # Falha temporária do servidor: Aguarda e tenta novamente
                 elif resposta.status_code in [500, 502, 503, 504]:
                     print(
                          f'⚠️ Instabilidade no servidor ({resposta.status_code}).'
@@ -31,7 +37,9 @@ class ExtratorAgrotis:
                          f' {pausa}s...'
                     )
                     time.sleep(pausa)
+                    continue # Volta para o início do laço 'for' para a próxima tentativa
 
+                #tratando erros
                 else:
                     print(
                         f'Erro HTTP {resposta.status_code} no endpoint {endpoint}'
@@ -48,15 +56,22 @@ class ExtratorAgrotis:
             return None
 
     def _buscar_paginado(self, endpoint, param_pagina='pagina', param_limite='limite', limite_pagina=100,
-                         params_extra=None):
+    params_extra=None):
+        """
+        Metodo interno (iniciado com '_') para lidar com endpoints que exigem paginação.
+        Faz requisições contínuas incrementando a página até que não haja mais registros.
+        Adapta-se a diferentes formatos de resposta da API (lista direta, dict com 'registros' ou 'content').
+        """
         dados_totais = []
         pagina_atual = 1
 
         while True:
             parametros = {
+                # Monta os parâmetros base de paginação
                 param_pagina: pagina_atual,
                 param_limite: limite_pagina
             }
+            # Mescla com filtros adicionais, se houverem (ex: idEmpresa)
             if params_extra:
                 parametros.update(params_extra)
 
@@ -64,21 +79,25 @@ class ExtratorAgrotis:
             if resposta is None:
                 break
 
+            # Normaliza a resposta independentemente de como a API devolve o payload
             if isinstance(resposta, list):
                 registros = resposta
             elif isinstance(resposta, dict):
                 registros = resposta.get('registros') or resposta.get('content') or []
             else:
                 registros = []
+            # Se a página atual veio vazia, significa que os dados acabaram
             if not registros:
                 break
 
+            # Adiciona os registros da página atual ao montante total
             dados_totais.extend(registros)
+            # Se vieram menos registros do que o limite da página, é a última página
             if len(registros) < limite_pagina:
                 break
 
             pagina_atual += 1
-            time.sleep(0.5)
+            time.sleep(0.5) # Pausa estratégica entre páginas
         return dados_totais
 
     def busca_estados(self):
