@@ -1,5 +1,5 @@
 import sqlite3 as sql
-from src.agent import AgenteIA
+from src.services.agent import AgenteIA
 
 def teste_agente():
 

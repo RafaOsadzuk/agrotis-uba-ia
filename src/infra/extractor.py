@@ -1,6 +1,6 @@
 import time
 import requests
-from src.config import TOKEN, URL_BASE
+from src.core.config import TOKEN, URL_BASE
 
 class ExtratorAgrotis:
     def __init__(self):

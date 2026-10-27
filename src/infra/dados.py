@@ -1,10 +1,12 @@
 import sqlite3 as sql
 
+
 class BancoDeDados:
 
     def __init__(self, caminho_banco):
         self.caminho_banco = caminho_banco
         self.criar_tabelas()
+
     # cria o banco de dados
     def _conectar_banco(self):
         return sql.connect(self.caminho_banco)
@@ -21,7 +23,7 @@ class BancoDeDados:
                     uf TEXT,
                     nome TEXT
                 );
-                
+
                 CREATE TABLE IF NOT EXISTS EMPRESAS (
                     id INTEGER PRIMARY KEY,
                     nome TEXT,
@@ -48,7 +50,7 @@ class BancoDeDados:
                     id_safra INTEGER,
                     identificacao_tipo_operacao TEXT
                 );
-                
+
                 CREATE TABLE IF NOT EXISTS SAFRAS (
                     id INTEGER PRIMARY KEY,
                     descricao TEXT,
@@ -57,7 +59,7 @@ class BancoDeDados:
                     data_plantio TEXT,
                     data_colheita TEXT
                 );
-                
+
                 CREATE TABLE IF NOT EXISTS BENEFICIAMENTOS (
                     id INTEGER PRIMARY KEY,
                     ordem INTEGER,
@@ -79,10 +81,11 @@ class BancoDeDados:
         # executa e commita a criação das tabelas.
         cursor.executescript(schema_sql)
         conn.commit()
-        #fecha conexao
+        # fecha conexao
         conn.close()
 
-    def salvar_dados(self, lista_estados=None, lista_romaneios=None, lista_safras=None, lista_beneficiamentos=None, lista_empresas=None):
+    def salvar_dados(self, lista_estados=None, lista_romaneios=None, lista_safras=None, lista_beneficiamentos=None,
+                     lista_empresas=None):
         conn = self._conectar_banco()
         cursor = conn.cursor()
         # padronização de datas
@@ -101,7 +104,7 @@ class BancoDeDados:
             query_estados = '''INSERT OR REPLACE INTO ESTADOS (id, uf, nome) VALUES (?, ?, ?) '''
             cursor.executemany(query_estados, inserir_estados)
 
-        #2. EMPRESAS
+        # 2. EMPRESAS
 
         if lista_empresas:
             inserir_empresas = [
@@ -116,7 +119,7 @@ class BancoDeDados:
             query_empresas = '''INSERT OR REPLACE INTO EMPRESAS (id, nome, nome_fazenda, ativo) VALUES (?, ?, ?, ?)'''
             cursor.executemany(query_empresas, inserir_empresas)
 
-        #3. ROMANEIOS
+        # 3. ROMANEIOS
         if lista_romaneios:
             inserir_romaneios = [
                 (
@@ -152,7 +155,7 @@ class BancoDeDados:
                     '''
             cursor.executemany(query_romaneios, inserir_romaneios)
 
-        #4. SAFRAS
+        # 4. SAFRAS
         if lista_safras:
             inserir_safras = [
                 (
@@ -172,34 +175,33 @@ class BancoDeDados:
                     '''
             cursor.executemany(query_safras, inserir_safras)
 
-        #5. BENEFICIAMENTOS
+        # 5. BENEFICIAMENTOS
 
         if lista_beneficiamentos:
             inserir_beneficiamentos = []
             for item in lista_beneficiamentos:
                 props = item.get("propriedades") or []
-                primeira_propriedade = props [0] if len(props) > 0 else {}
+                primeira_propriedade = props[0] if len(props) > 0 else {}
                 inserir_beneficiamentos.append((
                     item.get('id'),
                     item.get('codigo'),
                     fmt_data(item.get('data')),
                     item.get('quantidadeRolinhos'),
                     item.get('situacao'),
-                    #Safra
+                    # Safra
                     (item.get('safra') or {}).get('id'),
                     (item.get('safra') or {}).get('identificador'),
-                    #Produtor
+                    # Produtor
                     (item.get('produtor') or {}).get('id'),
                     (item.get('produtor') or {}).get('nome'),
-                    #propriedade
+                    # propriedade
                     primeira_propriedade.get('id'),
                     primeira_propriedade.get('nome'),
-                    #unidadebeneficiadora
+                    # unidadebeneficiadora
                     (item.get('unidadeBeneficiadora') or {}).get('id'),
                     (item.get('unidadeBeneficiadora') or {}).get('nome'),
                     item.get('quantidadeRolinhosConsumidos')
                 ))
-
 
             query_beneficiamentos = '''
                 INSERT OR REPLACE INTO beneficiamentos (id, ordem, data, quantidadeRolinhos, situacao,

@@ -1,6 +1,6 @@
 from google import genai
 from google.genai import types
-from src.config import TOkEN_IA
+from src.core.config import TOkEN_IA
 import time
 
 class AgenteIA:
@@ -100,8 +100,16 @@ class AgenteIA:
                 );
                  """
 
-    def traduzir_para_sql(self, pergunta_usuario):
+    def traduzir_para_sql(self, pergunta_usuario: str, historico: str = "") -> str:
         # itera sobre os modelos de ia que deixei disponivel para uso.
+
+        prompt_com_contexto = f"""
+                --- CONTEXTO DA CONVERSA RECENTE ---
+                {historico if historico else "Nenhum histórico disponível."}
+                ------------------------------------
+
+                PERGUNTA DO USUÁRIO: {pergunta_usuario}
+                """
         for modelo in self.modelos_disponiveis:
             #realiza apenas 3 tentativas, para não exceder os tokens
             for tentativa in range(3):
@@ -110,7 +118,7 @@ class AgenteIA:
                     # configurações da IA para realizar a resposta
                     resposta = self.client.models.generate_content(
                         model=modelo,
-                        contents=pergunta_usuario,
+                        contents=prompt_com_contexto,
                         config=types.GenerateContentConfig(
                             system_instruction=self.instrucoes_sistema,
                             temperature=0.0
@@ -134,7 +142,7 @@ class AgenteIA:
         # Só atinge esta linha se TODOS os modelos do loop falharem
         raise Exception("Todas as cotas de modelos foram excedidas ou estão indisponíveis no momento.")
 
-    def gerar_resposta_natural(self, pergunta, query_sql, resultado_db):
+    def gerar_resposta_natural(self, pergunta: str, query_sql: str, resultado_db, historico: str = "") -> str:
         # prompt com os detalhes das respostas
         prompt_resposta = f"""
         Você é um um Analista de Dados Agrícolas da Agrotis. Ao explicar os resultados extraídos da base de dados, obedeça estritamente a estas regras de comunicação:
@@ -143,6 +151,9 @@ class AgenteIA:
         2. REGRA PARA MÚLTIPLOS REGISTOS (GRÁFICOS): Se o resultado contiver várias linhas de comparação, NUNCA liste todos os itens e valores no texto. Em vez disso, forneça um breve insight analítico: destaque apenas o item com o maior valor, o menor valor, ou um padrão relevante. Indique que a comparação completa pode ser visualizada no gráfico acima.
         3. REGRA PARA REGISTO ÚNICO (KPIs): Se o resultado for um totalizador, média ou valor único, não responda de forma crua (ex: "A quantidade é X"). Formule uma resposta fluida e contextualizada com o negócio (ex: "O volume total processado pelo produtor atingiu a marca de X rolinhos.").
         4. TOM DE VOZ: Profissional, consultivo, objetivo e focado em trazer clareza para a gestão agrícola.
+        
+        --- CONTEXTO DA CONVERSA RECENTE ---
+        {historico if historico else "Nenhum histórico disponível."}
         
         Pergunta do usuário: "{pergunta}"
         SQL executado: "{query_sql}"

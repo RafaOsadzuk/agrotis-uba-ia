@@ -1,0 +1,101 @@
+import streamlit as st
+from src.services.agent import AgenteIA
+from src.presentation.dashboard import Dashboard
+from src.services.chat import ChatManager
+from src.infra.database import DatabaseManager
+
+
+class Interface:
+    def __init__(self, titulo: str):
+        self.titulo = titulo
+
+        self.agente = AgenteIA()
+        self.dashboard = Dashboard()
+        self.chat = ChatManager()
+        self.db = DatabaseManager("data/teste.db")
+
+    def renderizar(self):
+        """Método principal: Orquestra a ordem de execução da tela."""
+        self._renderizar_cabecalho()
+        self.chat.inicializar_sessao()
+        self._renderizar_historico()
+        self._capturar_e_processar_input()
+
+    def _renderizar_cabecalho(self):
+        st.title(self.titulo)
+        st.write("Gestão inteligente e análise de dados para o seu negócio agrícola")
+
+    def _renderizar_historico(self):
+        # REDESENHO DO HISTÓRICO
+        for msg in st.session_state.messages:
+            with st.chat_message(msg["role"]):
+                st.write(msg["content"])
+
+            # Se a mensagem antiga tiver dados, redesenha o dashboard
+            if msg.get("resultado_bruto") and msg.get("colunas"):
+                self.dashboard.exibir(msg["resultado_bruto"], msg["colunas"])
+
+            # Se a mensagem antiga tiver SQL, redesenha o expansor
+            if msg.get("query_sql") and msg.get("query_sql") != "SEM_SQL":
+                with st.expander("Ver SQL executado"):
+                    st.code(msg["query_sql"], language="sql")
+
+    def _capturar_e_processar_input(self):
+        # CAPTURA DE NOVA PERGUNTA
+        if prompt := st.chat_input("Digite sua pergunta"):
+            # 1. Salva e mostra a pergunta do usuário
+            st.session_state.messages.append({"role": "user", "content": prompt})
+            with st.chat_message("user"):
+                st.write(prompt)
+
+            with st.chat_message("assistant"):
+                self._processar_resposta_assistente(prompt)
+
+    def _processar_resposta_assistente(self, prompt):
+        contexto = self.chat.obter_contexto_recente()
+        query_sql = None
+        resultado_bruto = None
+        colunas = None
+
+        with st.spinner("Buscando os dados..."):
+            try:
+                query_sql = self.agente.traduzir_para_sql(prompt)
+
+                if query_sql == "SEM_SQL" or not query_sql:
+                    resposta_final = "Olá! Como posso ajudar na análise dos seus dados agrícolas hoje?"
+                    st.write(resposta_final)
+                else:
+                    # 3. Execução da query na camada de infraestrutura
+                    resultado_bruto, colunas = self.db.executar_query(query_sql)
+
+                    # 4. Renderização do gráfico/KPI na UI
+                    self.dashboard.exibir(resultado_bruto, colunas)
+                    resposta_final = "Não foi possível processar a resposta."
+                        # Se não for uma pergunta de banco de dados (bate-papo normal)
+                    resultado_bruto = self.agente.gerar_resposta_natural(
+                        pergunta=prompt,
+                        query_sql=query_sql,
+                        resultado_db=resultado_bruto,
+                        historico=contexto
+                    )
+                    if not resposta_final:
+                        resposta_final = "Não foi possível processar a resposta."
+
+                    st.write(resposta_final)
+
+                    with st.expander("Ver SQL executado"):
+                        st.code(query_sql, language="sql")
+
+            except Exception as e:
+                resposta_final = (
+                    f"Ocorreu um erro ao processar sua consulta: {e}"
+                    )
+                st.error(resposta_final)
+
+        self.chat.adicionar_mensagem(
+            role="assistant",
+            content=resposta_final,
+            resultado_bruto=resultado_bruto,
+            colunas=colunas,
+            query_sql=query_sql
+        )
