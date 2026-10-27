@@ -1,16 +1,12 @@
-from src.services.agent import AgenteIA
-from src.presentation.dashboard import Dashboard
-
+from src.presentation.interface import Interface
 
 
 class Main:
     def __init__(self, titulo):
-        self.agente = AgenteIA()
-        self.caminho_banco = "data/teste.db"
         self.titulo = titulo
-        self.dashboard = Dashboard()
-
+        # Passa o título para a Interface e delega a ela todas as responsabilidades
+        self.tela = Interface(self.titulo)
 
 if __name__ == "__main__":
     app = Main("🌱 Agrotis FARM IA")
-    app.renderizar()
+    app.tela.renderizar()

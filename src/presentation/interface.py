@@ -31,14 +31,17 @@ class Interface:
             with st.chat_message(msg["role"]):
                 st.write(msg["content"])
 
-            # Se a mensagem antiga tiver dados, redesenha o dashboard
-            if msg.get("resultado_bruto") and msg.get("colunas"):
-                self.dashboard.exibir(msg["resultado_bruto"], msg["colunas"])
+            resultado = msg.get("resultado_bruto")
+            colunas = msg.get("colunas")
 
-            # Se a mensagem antiga tiver SQL, redesenha o expansor
-            if msg.get("query_sql") and msg.get("query_sql") != "SEM_SQL":
+            # VALIDAÇÃO BLINDADA: Só repassa para o Pandas se forem listas reais
+            if isinstance(resultado, list) and isinstance(colunas, list):
+                self.dashboard.exibir(resultado, colunas)
+
+            query = msg.get("query_sql")
+            if isinstance(query, str) and query != "SEM_SQL":
                 with st.expander("Ver SQL executado"):
-                    st.code(msg["query_sql"], language="sql")
+                    st.code(query, language="sql")
 
     def _capturar_e_processar_input(self):
         # CAPTURA DE NOVA PERGUNTA
