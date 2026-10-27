@@ -15,7 +15,7 @@ class Interface:
         self.db = DatabaseManager("data/teste.db")
 
     def renderizar(self):
-        """Método principal: Orquestra a ordem de execução da tela."""
+        """Metodo principal: Orquestra a ordem de execução da tela."""
         self._renderizar_cabecalho()
         self.chat.inicializar_sessao()
         self._renderizar_historico()
