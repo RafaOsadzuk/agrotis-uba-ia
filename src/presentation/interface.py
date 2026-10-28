@@ -62,10 +62,15 @@ class Interface:
 
         with st.spinner("Buscando os dados..."):
             try:
-                query_sql = self.agente.traduzir_para_sql(prompt)
+                query_sql = self.agente.traduzir_para_sql(prompt, contexto)
 
                 if query_sql == "SEM_SQL" or not query_sql:
-                    resposta_final = "Olá! Como posso ajudar na análise dos seus dados agrícolas hoje?"
+                    resposta_final = self.agente.gerar_resposta_natural(
+                        pergunta=prompt,
+                        query_sql="Nenhum comando executado.",
+                        resultado_db="O usuário fez uma pergunta conversacional ou pediu uma ação sem dados novos.",
+                        historico=contexto
+                    )
                     st.write(resposta_final)
                 else:
                     # 3. Execução da query na camada de infraestrutura
@@ -73,16 +78,27 @@ class Interface:
 
                     # 4. Renderização do gráfico/KPI na UI
                     self.dashboard.exibir(resultado_bruto, colunas)
-                    resposta_final = "Não foi possível processar a resposta."
-                        # Se não for uma pergunta de banco de dados (bate-papo normal)
-                    resultado_bruto = self.agente.gerar_resposta_natural(
+
+                    # CORREÇÃO 2: Limita as linhas para não sobrecarregar a memória do Gemini e causar falhas
+                    if resultado_bruto and colunas:
+                        amostra = resultado_bruto[:10]  # Pega no máximo 10 registos para a IA ler
+                        resultado_legivel = [dict(zip(colunas, linha)) for linha in amostra]
+                        if len(resultado_bruto) > 10:
+                            resultado_legivel.append(
+                                {"Nota": f"E mais {len(resultado_bruto) - 10} registros omitidos..."})
+                    else:
+                        resultado_legivel = "A consulta retornou vazia. Nenhum dado encontrado."
+
+                    # Geração da resposta explicativa
+                    resposta_final = self.agente.gerar_resposta_natural(
                         pergunta=prompt,
                         query_sql=query_sql,
-                        resultado_db=resultado_bruto,
+                        resultado_db=resultado_legivel,
                         historico=contexto
                     )
+
                     if not resposta_final:
-                        resposta_final = "Não foi possível processar a resposta."
+                        resposta_final = "A consulta foi concluída. Verifique os resultados apresentados."
 
                     st.write(resposta_final)
 

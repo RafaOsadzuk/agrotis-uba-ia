@@ -7,9 +7,19 @@ class Dashboard:
     def exibir(resultado_bruto, colunas):
         # Proteção: se a query não retornar dados ou colunas, encerra a função silenciosamente
         if not resultado_bruto or not colunas:
+            st.info("📊 A consulta foi concluída, mas não foram encontrados registos correspondentes a estes filtros.")
             return
-        # converte o resultado bruto do banco em tabela interativa do pandas (dataframe)
-        df = pd.DataFrame(resultado_bruto, columns=colunas)
+
+        if not isinstance(resultado_bruto, list) or not isinstance(colunas, list):
+            return
+
+        try:
+            # converte o resultado bruto do banco em tabela interativa do pandas (dataframe)
+            df = pd.DataFrame(resultado_bruto, columns=colunas)
+
+        except Exception:
+            st.warning("⚠️ Os dados retornados não puderam ser formatados no dashboard.")
+            return
 
         # CENÁRIO 1: O resultado tem apenas 1 linha (Ideal para KPIs, Totais e Médias)
         if len(df) == 1:
