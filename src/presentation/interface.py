@@ -3,7 +3,7 @@ from src.services.agent import AgenteIA
 from src.presentation.dashboard import Dashboard
 from src.services.chat import ChatManager
 from src.infra.database import DatabaseManager
-
+from src.core.config import caminho_banco
 
 class Interface:
     def __init__(self, titulo: str):
@@ -12,7 +12,7 @@ class Interface:
         self.agente = AgenteIA()
         self.dashboard = Dashboard()
         self.chat = ChatManager()
-        self.db = DatabaseManager("data/teste.db")
+        self.db = DatabaseManager(caminho_banco)
 
     def renderizar(self):
         """Metodo principal: Orquestra a ordem de execução da tela."""

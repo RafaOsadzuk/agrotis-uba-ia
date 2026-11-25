@@ -2,6 +2,7 @@ import time
 import requests
 from src.core.config import TOKEN, URL_BASE
 
+
 class ExtratorAgrotis:
     def __init__(self):
         # Configuração da base da URL e credenciais de acesso via Header
@@ -52,10 +53,10 @@ class ExtratorAgrotis:
                 )
                 time.sleep(pausa)
 
-            print(f'❌ Falha definitiva no endpoint {endpoint} após {tentativas} tentativas.')
-            return None
+        print(f'❌ Falha definitiva no endpoint {endpoint} após {tentativas} tentativas.')
+        return None
 
-    def _buscar_paginado(self, endpoint, param_pagina='pagina', param_limite='limite', limite_pagina=100,
+    def _buscar_paginado(self, endpoint, param_pagina='pagina', param_limite='limite',ultimo_id=0, limite_pagina=100,
     params_extra=None):
         """
         Metodo interno (iniciado com '_') para lidar com endpoints que exigem paginação.
@@ -67,7 +68,7 @@ class ExtratorAgrotis:
 
         while True:
             parametros = {
-                # Monta os parâmetros base de paginação
+                # Monta os parâmetros-base de paginação
                 param_pagina: pagina_atual,
                 param_limite: limite_pagina
             }
@@ -75,29 +76,40 @@ class ExtratorAgrotis:
             if params_extra:
                 parametros.update(params_extra)
 
+            print(f"   📄 {endpoint} | Buscando página {pagina_atual}...") # log para verificar os dados enviados
             resposta = self.requisicao(endpoint, parametros=parametros)
+
             if resposta is None:
                 break
 
-            # Normaliza a resposta independentemente de como a API devolve o payload
+            # 2. Normalização: Descobre onde estão os dados de forma segura
             if isinstance(resposta, list):
-                registros = resposta
+                lista_registros = resposta
             elif isinstance(resposta, dict):
-                registros = resposta.get('registros') or resposta.get('content') or []
+                lista_registros = resposta.get('content') or resposta.get('registros') or []
             else:
-                registros = []
-            # Se a página atual veio vazia, significa que os dados acabaram
-            if not registros:
+                lista_registros = []
+
+            if not lista_registros:
                 break
 
-            # Adiciona os registros da página atual ao montante total
-            dados_totais.extend(registros)
-            # Se vieram menos registros do que o limite da página, é a última página
-            if len(registros) < limite_pagina:
+            id_conhecido = False
+
+            for registro in lista_registros:
+                if ultimo_id > 0 and registro.get('id', 0) <= ultimo_id:
+                    id_conhecido = True
+                    break
+                dados_totais.append(registro)
+
+            if id_conhecido:
+                break
+
+            if len(lista_registros) < limite_pagina:
                 break
 
             pagina_atual += 1
-            time.sleep(0.5) # Pausa estratégica entre páginas
+            time.sleep(0.5)
+
         return dados_totais
 
     def busca_estados(self):
@@ -120,11 +132,11 @@ class ExtratorAgrotis:
     def busca_safras(self):
         return self._buscar_paginado("/core/api/safras", param_pagina='p')
 
-    def busca_romaneios(self):
-        return self._buscar_paginado("/arm/api/romaneios", param_pagina='pagina', param_limite='limite', limite_pagina=50)
+    def busca_romaneios(self, ultimo_id=0):
+        return self._buscar_paginado("/arm/api/romaneios", param_pagina='pagina', param_limite='limite', limite_pagina=50, ultimo_id=ultimo_id)
 
-    def busca_beneficiamentos(self, id_empresa, id_safra):
-        return self._buscar_paginado("/uba/api/beneficiamento", param_pagina='page', param_limite='size', limite_pagina=50, params_extra={'idEmpresa': id_empresa, 'idSafra': id_safra})
+    def busca_beneficiamentos(self, id_empresa, id_safra, ultimo_id=0):
+        return self._buscar_paginado("/uba/api/beneficiamento", param_pagina='page', param_limite='size', limite_pagina=50, ultimo_id=ultimo_id, params_extra={'idEmpresa': id_empresa, 'idSafra': id_safra})
 
 
 

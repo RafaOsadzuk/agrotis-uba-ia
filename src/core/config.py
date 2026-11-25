@@ -8,3 +8,5 @@ load_dotenv()
 TOKEN = os.getenv("AGROTIS_TOKEN")
 URL_BASE = os.getenv("AGROTIS_URL")
 TOkEN_IA = os.getenv("GEMINI_API_KEY")
+
+caminho_banco = 'data/teste.db'

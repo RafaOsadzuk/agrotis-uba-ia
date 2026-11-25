@@ -16,7 +16,11 @@ class Dashboard:
         try:
             # converte o resultado bruto do banco em tabela interativa do pandas (dataframe)
             df = pd.DataFrame(resultado_bruto, columns=colunas)
-
+            if len(df.columns) > 1:
+                colunas_rotulo = df.columns[:-1]
+                df[colunas_rotulo] = df[colunas_rotulo].fillna("valor não informado")
+            else:
+                df = df.fillna("valor não informado")
         except Exception:
             st.warning("⚠️ Os dados retornados não puderam ser formatados no dashboard.")
             return
@@ -29,7 +33,7 @@ class Dashboard:
             for i, coluna in enumerate(df.columns):
                 valor = df[coluna].iloc[0]
 
-                tela_colunas[i].metric(value=valor, label=coluna)
+                tela_colunas[i].metric(label=coluna, value=valor)
 
         # CENÁRIO 2: O resultado tem mais de 1 linha (Ideal para Gráficos e Comparações)
         elif len(df) > 1:
@@ -43,16 +47,15 @@ class Dashboard:
                 # 2. Junta os cabeçalhos originais para nomear o eixo
                 nome_eixo_x = ' / '.join(df.columns[:-1])
 
+
                 # 3. Cria um novo DataFrame focado apenas no gráfico
                 df_grafico = pd.DataFrame({
                     nome_eixo_x: eixo_x,
                     coluna_metrica: df[coluna_metrica]
-                })
-                df_grafico = df_grafico.set_index(nome_eixo_x)
+                }).set_index(nome_eixo_x)
             # Se houver apenas 2 colunas
             else:
-                df_grafico = df[[df.columns[0], df.columns[1]]]
-                df_grafico = df_grafico.set_index(df.columns[0])
+                df_grafico = df[[df.columns[0], df.columns[1]]].set_index(df.columns[0])
 
             # Renderiza o gráfico de barras na tela usando o DataFrame preparado
             st.bar_chart(df_grafico)
