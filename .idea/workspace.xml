@@ -1,33 +1,88 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="0f0a6b71-8892-45f7-ab85-113a4a724892" name="Changes" comment="" />
+    <list default="true" id="0f0a6b71-8892-45f7-ab85-113a4a724892" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/presentation/interface.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/presentation/interface.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/chat.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/chat.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="feature" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 4,
-  "fromUser": false
-}]]></component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;RafaOsadzuk&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/RafaOsadzuk/agrotis-uba-ia.git&quot;,
+    &quot;accountId&quot;: &quot;ef4e5888-6303-4f3e-b2e8-89ac76220d1a&quot;
+  }
+}</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3Ke8UMsDy3n8tpVJIMgurfGWAMY" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.agent.executor&quot;: &quot;Run&quot;,
+    &quot;Python.app.executor&quot;: &quot;Run&quot;,
+    &quot;Python.extractor.executor&quot;: &quot;Run&quot;,
+    &quot;Python.teste_agente.executor&quot;: &quot;Run&quot;,
+    &quot;Python.teste_conexao.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/py/agrotis-uba-ia&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\py\agrotis-uba-ia" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\py\agrotis-uba-ia\src\services" />
+      <recent name="C:\py\agrotis-uba-ia\src\infra" />
+      <recent name="C:\py\agrotis-uba-ia\src\core" />
+      <recent name="C:\py\agrotis-uba-ia\src\presentation" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -43,9 +98,148 @@
       <option name="presentableId" value="Default" />
       <updated>1791906687987</updated>
     </task>
+    <task id="LOCAL-00001" summary="Estruturando a consulta">
+      <option name="closed" value="true" />
+      <created>1792007911683</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1792007911683</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Construindo o metodo busca_estados consultando todos os estados vindo da API">
+      <option name="closed" value="true" />
+      <created>1792077811017</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1792077811018</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Persistindo estado no banco, gerando o arquivo teste.db e iniciando a configuração de romaneios">
+      <option name="closed" value="true" />
+      <created>1792172694911</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1792172694911</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Ajustes na maneira de extrair os dados, criando um metodo unico de paginação e campos extras.&#10;&#10;Crianta tabelas e inserção de beneficiamento, safras, romaneios">
+      <option name="closed" value="true" />
+      <created>1792180835824</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1792180835824</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Melhorando a construção das funções de requisição e paginação, para me trazer logs e evidencias caso ocorra algum erro e comporte tanto a instancia de lista e dicionario.&#10;&#10;Melhorado o arquivo database para melhor separar as rotinas de cada tabela na salvar_dados()">
+      <option name="closed" value="true" />
+      <created>1792497819081</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1792497819081</updated>
+    </task>
+    <task id="LOCAL-00006" summary="construindo agente">
+      <option name="closed" value="true" />
+      <created>1792526574517</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1792526574517</updated>
+    </task>
+    <task id="LOCAL-00007" summary="ajustes no agent e configurei para retornar logs da IA, tive muitos erros referente ao modelo estar sendo muito requisitado no servidor do gemini e adicionei varios modelos, onde algum deve funcionar.&#10;&#10;testes realizados e houve sucesso ao me trazer os dados">
+      <option name="closed" value="true" />
+      <created>1792606135850</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1792606135850</updated>
+    </task>
+    <task id="LOCAL-00008" summary="1. Módulo de Visualização (src/dashboard.py)&#10;&#10;Renderização Dinâmica: Implementação do método estático @staticmethod exibir que decide inteligentemente a visualização com base no volume de dados (KPIs via st.metric para resultados de 1 linha; gráficos interativos via st.bar_chart para múltiplas linhas).&#10;&#10;Tabela de Auditoria: Adição de um expansor (st.expander) contendo o DataFrame completo para conferência dos dados em formato de tabela.&#10;&#10;Eixo X Multivariável (Gráficos): Criação de uma lógica flexível para agrupar 3 ou mais colunas. O código agora une as categorias (ex: Produtor + Safra, ou Ano + Mês) no eixo horizontal, garantindo que a última coluna numérica seja sempre mapeada como o eixo Y (valor).&#10;&#10;Tratamento de Tipos e Nomes Dinâmicos: Correção de conflitos de tipagem (float vs str) na concatenação de rótulos do gráfico e implementação de titulação dinâmica, herdando o nome dos cabeçalhos diretamente da query SQL.&#10;&#10;2. Orquestrador Principal (app.py)&#10;&#10;Conexão Backend-Frontend: Instanciação correta da classe Dashboard() no construtor Main e mapeamento da chamada do método logo após a execução do SQL.&#10;&#10;Extração de Metadados (SQLite): Implementação de list comprehension ([desc[0] for desc in cursor.description]) para extrair e limpar os nomes das colunas devolvidas pelo banco de dados de forma segura, alimentando o DataFrame do Pandas corretamente.&#10;&#10;3. Inteligência Artificial e Prompt Engineering (src/agent.py)&#10;&#10;Consciência Visual e Persona: O agente passou de um simples extrator para atuar como um &quot;Analista de Dados Agrícolas&quot;. A IA agora tem ciência de que os dados estão na tela e foca-se em gerar insights (maiores/menores valores, padrões) em vez de repetir textualmente todas as linhas do banco.&#10;&#10;Formatação Automática de UX (Aliases): Adição de uma regra obrigando o modelo a gerar SQL utilizando a cláusula AS (ex: AS 'Total de Rolinhos'). Isso limpa automaticamente os títulos no Streamlit sem necessidade de manipular strings no Python.&#10;&#10;Garantia de Estrutura SQL: Instrução para que o modelo coloque sempre a métrica calculada (SUM, COUNT) como a última coluna do SELECT, blindando a lógica do gráfico contra quebras de renderização.">
+      <option name="closed" value="true" />
+      <created>1792779885876</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1792779885876</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Documentando o código, deixando claro campos importantes e o que realizam">
+      <option name="closed" value="true" />
+      <created>1792785443818</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1792785443818</updated>
+    </task>
+    <task id="LOCAL-00010" summary="refactor: migração para arquitetura em camadas e histórico de contexto da IA&#10;&#10;Este commit reestrutura o projeto de um monolito Streamlit para uma Arquitetura em Camadas (Presentation, Services, Infra, Core), visando escalabilidade para integrações futuras (Issue 6), e implementa a memória conversacional do agente (Issue 4).&#10;&#10;Mudanças Arquiteturais (Issue 6):&#10;- `app.py`: Limpo e transformado exclusivamente em Entry Point (inicializador).&#10;- `src/presentation/interface.py`: Refatoração do método `renderizar` em métodos privados auxiliares (`_processar_resposta_assistente`, etc). Remoção de regras de negócio, loops manuais de estado e acesso direto ao banco de dados da camada visual.&#10;- `src/infra/database.py`: Criação do `DatabaseManager` contendo o método `executar_query` para isolar o uso do SQLite e garantir o fecho seguro de conexões (try/finally).&#10;- `src/infra/repository.py`: Isolamento do código de DDL (criação de tabelas) e ETL (`salvar_dados`) do banco de dados, separando operações de escrita/carga das operações de leitura da interface.&#10;&#10;Features e Serviços (Issue 4):&#10;- `src/services/chat.py`: Criação do `ChatManager` para gerir de forma isolada e segura o `st.session_state`. Adicionado método `obter_contexto_recente()` para fatiar as últimas mensagens.&#10;- `src/services/agent.py`: Atualização dos métodos `traduzir_para_sql` e `gerar_resposta_natural` para receberem e injetarem o `historico` no prompt do Gemini.&#10;&#10;Correções (Bug Fixes):&#10;- fix(agent): Correção de erro de sintaxe no cálculo de fallback (`time.sleep(2 * (tentativa + 1))`).&#10;- fix(agent): Correção da ordem de parâmetros (parâmetros opcionais movidos para o final da assinatura).&#10;- fix(interface): Resolução de alertas de 'Unresolved reference' e 'UnboundLocalError' no PyCharm através da inicialização prévia de variáveis (`query_sql`, `resultado_bruto`, etc) antes do bloco try/except.&#10;- fix(interface): Importação e instanciação correta de `self.db = DatabaseManager()` no construtor.&#10;&#10;Relacionado a: #4, #6">
+      <option name="closed" value="true" />
+      <created>1793127376884</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1793127376884</updated>
+    </task>
+    <task id="LOCAL-00011" summary="refactor: migração para arquitetura em camadas e histórico de contexto da IA&#10;&#10;Este commit reestrutura o projeto de um monolito Streamlit para uma Arquitetura em Camadas (Presentation, Services, Infra, Core), visando escalabilidade para integrações futuras (Issue 6), e implementa a memória conversacional do agente (Issue 4).&#10;&#10;Mudanças Arquiteturais (Issue 6):&#10;- `app.py`: Limpo e transformado exclusivamente em Entry Point (inicializador).&#10;- `src/presentation/interface.py`: Refatoração do método `renderizar` em métodos privados auxiliares (`_processar_resposta_assistente`, etc). Remoção de regras de negócio, loops manuais de estado e acesso direto ao banco de dados da camada visual.&#10;- `src/infra/database.py`: Criação do `DatabaseManager` contendo o método `executar_query` para isolar o uso do SQLite e garantir o fecho seguro de conexões (try/finally).&#10;- `src/infra/repository.py`: Isolamento do código de DDL (criação de tabelas) e ETL (`salvar_dados`) do banco de dados, separando operações de escrita/carga das operações de leitura da interface.&#10;&#10;Features e Serviços (Issue 4):&#10;- `src/services/chat.py`: Criação do `ChatManager` para gerir de forma isolada e segura o `st.session_state`. Adicionado método `obter_contexto_recente()` para fatiar as últimas mensagens.&#10;- `src/services/agent.py`: Atualização dos métodos `traduzir_para_sql` e `gerar_resposta_natural` para receberem e injetarem o `historico` no prompt do Gemini.&#10;&#10;Correções (Bug Fixes):&#10;- fix(agent): Correção de erro de sintaxe no cálculo de fallback (`time.sleep(2 * (tentativa + 1))`).&#10;- fix(agent): Correção da ordem de parâmetros (parâmetros opcionais movidos para o final da assinatura).&#10;- fix(interface): Resolução de alertas de 'Unresolved reference' e 'UnboundLocalError' no PyCharm através da inicialização prévia de variáveis (`query_sql`, `resultado_bruto`, etc) antes do bloco try/except.&#10;- fix(interface): Importação e instanciação correta de `self.db = DatabaseManager()` no construtor.&#10;&#10;Relacionado a: #4, #6">
+      <option name="closed" value="true" />
+      <created>1793127411355</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1793127411355</updated>
+    </task>
+    <task id="LOCAL-00012" summary="refactor: migração para arquitetura em camadas e histórico de contexto da IA&#10;&#10;Este commit reestrutura o projeto de um monolito Streamlit para uma Arquitetura em Camadas (Presentation, Services, Infra, Core), visando escalabilidade para integrações futuras (Issue 6), e implementa a memória conversacional do agente (Issue 4).&#10;&#10;Mudanças Arquiteturais (Issue 6):&#10;- `app.py`: Limpo e transformado exclusivamente em Entry Point (inicializador).&#10;- `src/presentation/interface.py`: Refatoração do método `renderizar` em métodos privados auxiliares (`_processar_resposta_assistente`, etc). Remoção de regras de negócio, loops manuais de estado e acesso direto ao banco de dados da camada visual.&#10;- `src/infra/database.py`: Criação do `DatabaseManager` contendo o método `executar_query` para isolar o uso do SQLite e garantir o fecho seguro de conexões (try/finally).&#10;- `src/infra/repository.py`: Isolamento do código de DDL (criação de tabelas) e ETL (`salvar_dados`) do banco de dados, separando operações de escrita/carga das operações de leitura da interface.&#10;&#10;Features e Serviços (Issue 4):&#10;- `src/services/chat.py`: Criação do `ChatManager` para gerir de forma isolada e segura o `st.session_state`. Adicionado método `obter_contexto_recente()` para fatiar as últimas mensagens.&#10;- `src/services/agent.py`: Atualização dos métodos `traduzir_para_sql` e `gerar_resposta_natural` para receberem e injetarem o `historico` no prompt do Gemini.&#10;&#10;Correções (Bug Fixes):&#10;- fix(agent): Correção de erro de sintaxe no cálculo de fallback (`time.sleep(2 * (tentativa + 1))`).&#10;- fix(agent): Correção da ordem de parâmetros (parâmetros opcionais movidos para o final da assinatura).&#10;- fix(interface): Resolução de alertas de 'Unresolved reference' e 'UnboundLocalError' no PyCharm através da inicialização prévia de variáveis (`query_sql`, `resultado_bruto`, etc) antes do bloco try/except.&#10;- fix(interface): Importação e instanciação correta de `self.db = DatabaseManager()` no construtor.&#10;&#10;Relacionado a: #4, #6">
+      <option name="closed" value="true" />
+      <created>1793131155903</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1793131155903</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Ajustando a exibição dos dashboards ou KPIs.">
+      <option name="closed" value="true" />
+      <created>1793186290925</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1793186290925</updated>
+    </task>
+    <task id="LOCAL-00014" summary="feat(etl): implementa carga incremental via ultimo_id&#10;&#10;- Unifica criação de tabelas e persistência em `DatabaseManager` (`database.py`) e adiciona `obter_ultimo_id` com fallback para carga inicial.&#10;- Refatora `_buscar_paginado` (`extractor.py`) com quebra antecipada de loop ao atingir ID conforme a API valida do id mais atual para o mais antigo, já persistido e suporte dinâmico às chaves `content` e `registros`.&#10;- Cria orquestrador `Sincronizador` (`sync_job.py`) para sincronização incremental de beneficiamentos, romaneios, empresas e safras.&#10;- Remove script legado `dados.py` após consolidação da camada de banco.&#10;&#10;Closes #5">
+      <option name="closed" value="true" />
+      <created>1795617623695</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1795617623697</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Estruturando a consulta" />
+    <MESSAGE value="Construindo o metodo busca_estados consultando todos os estados vindo da API" />
+    <MESSAGE value="Persistindo estado no banco, gerando o arquivo teste.db e iniciando a configuração de romaneios" />
+    <MESSAGE value="Ajustes na maneira de extrair os dados, criando um metodo unico de paginação e campos extras.&#10;&#10;Crianta tabelas e inserção de beneficiamento, safras, romaneios" />
+    <MESSAGE value="Melhorando a construção das funções de requisição e paginação, para me trazer logs e evidencias caso ocorra algum erro e comporte tanto a instancia de lista e dicionario.&#10;&#10;Melhorado o arquivo database para melhor separar as rotinas de cada tabela na salvar_dados()" />
+    <MESSAGE value="construindo agente" />
+    <MESSAGE value="ajustes no agent e configurei para retornar logs da IA, tive muitos erros referente ao modelo estar sendo muito requisitado no servidor do gemini e adicionei varios modelos, onde algum deve funcionar.&#10;&#10;testes realizados e houve sucesso ao me trazer os dados" />
+    <MESSAGE value="1. Módulo de Visualização (src/dashboard.py)&#10;&#10;Renderização Dinâmica: Implementação do método estático @staticmethod exibir que decide inteligentemente a visualização com base no volume de dados (KPIs via st.metric para resultados de 1 linha; gráficos interativos via st.bar_chart para múltiplas linhas).&#10;&#10;Tabela de Auditoria: Adição de um expansor (st.expander) contendo o DataFrame completo para conferência dos dados em formato de tabela.&#10;&#10;Eixo X Multivariável (Gráficos): Criação de uma lógica flexível para agrupar 3 ou mais colunas. O código agora une as categorias (ex: Produtor + Safra, ou Ano + Mês) no eixo horizontal, garantindo que a última coluna numérica seja sempre mapeada como o eixo Y (valor).&#10;&#10;Tratamento de Tipos e Nomes Dinâmicos: Correção de conflitos de tipagem (float vs str) na concatenação de rótulos do gráfico e implementação de titulação dinâmica, herdando o nome dos cabeçalhos diretamente da query SQL.&#10;&#10;2. Orquestrador Principal (app.py)&#10;&#10;Conexão Backend-Frontend: Instanciação correta da classe Dashboard() no construtor Main e mapeamento da chamada do método logo após a execução do SQL.&#10;&#10;Extração de Metadados (SQLite): Implementação de list comprehension ([desc[0] for desc in cursor.description]) para extrair e limpar os nomes das colunas devolvidas pelo banco de dados de forma segura, alimentando o DataFrame do Pandas corretamente.&#10;&#10;3. Inteligência Artificial e Prompt Engineering (src/agent.py)&#10;&#10;Consciência Visual e Persona: O agente passou de um simples extrator para atuar como um &quot;Analista de Dados Agrícolas&quot;. A IA agora tem ciência de que os dados estão na tela e foca-se em gerar insights (maiores/menores valores, padrões) em vez de repetir textualmente todas as linhas do banco.&#10;&#10;Formatação Automática de UX (Aliases): Adição de uma regra obrigando o modelo a gerar SQL utilizando a cláusula AS (ex: AS 'Total de Rolinhos'). Isso limpa automaticamente os títulos no Streamlit sem necessidade de manipular strings no Python.&#10;&#10;Garantia de Estrutura SQL: Instrução para que o modelo coloque sempre a métrica calculada (SUM, COUNT) como a última coluna do SELECT, blindando a lógica do gráfico contra quebras de renderização." />
+    <MESSAGE value="Documentando o código, deixando claro campos importantes e o que realizam" />
+    <MESSAGE value="refactor: migração para arquitetura em camadas e histórico de contexto da IA&#10;&#10;Este commit reestrutura o projeto de um monolito Streamlit para uma Arquitetura em Camadas (Presentation, Services, Infra, Core), visando escalabilidade para integrações futuras (Issue 6), e implementa a memória conversacional do agente (Issue 4).&#10;&#10;Mudanças Arquiteturais (Issue 6):&#10;- `app.py`: Limpo e transformado exclusivamente em Entry Point (inicializador).&#10;- `src/presentation/interface.py`: Refatoração do método `renderizar` em métodos privados auxiliares (`_processar_resposta_assistente`, etc). Remoção de regras de negócio, loops manuais de estado e acesso direto ao banco de dados da camada visual.&#10;- `src/infra/database.py`: Criação do `DatabaseManager` contendo o método `executar_query` para isolar o uso do SQLite e garantir o fecho seguro de conexões (try/finally).&#10;- `src/infra/repository.py`: Isolamento do código de DDL (criação de tabelas) e ETL (`salvar_dados`) do banco de dados, separando operações de escrita/carga das operações de leitura da interface.&#10;&#10;Features e Serviços (Issue 4):&#10;- `src/services/chat.py`: Criação do `ChatManager` para gerir de forma isolada e segura o `st.session_state`. Adicionado método `obter_contexto_recente()` para fatiar as últimas mensagens.&#10;- `src/services/agent.py`: Atualização dos métodos `traduzir_para_sql` e `gerar_resposta_natural` para receberem e injetarem o `historico` no prompt do Gemini.&#10;&#10;Correções (Bug Fixes):&#10;- fix(agent): Correção de erro de sintaxe no cálculo de fallback (`time.sleep(2 * (tentativa + 1))`).&#10;- fix(agent): Correção da ordem de parâmetros (parâmetros opcionais movidos para o final da assinatura).&#10;- fix(interface): Resolução de alertas de 'Unresolved reference' e 'UnboundLocalError' no PyCharm através da inicialização prévia de variáveis (`query_sql`, `resultado_bruto`, etc) antes do bloco try/except.&#10;- fix(interface): Importação e instanciação correta de `self.db = DatabaseManager()` no construtor.&#10;&#10;Relacionado a: #4, #6" />
+    <MESSAGE value="Ajustando a exibição dos dashboards ou KPIs." />
+    <MESSAGE value="feat(etl): implementa carga incremental via ultimo_id&#10;&#10;- Unifica criação de tabelas e persistência em `DatabaseManager` (`database.py`) e adiciona `obter_ultimo_id` com fallback para carga inicial.&#10;- Refatora `_buscar_paginado` (`extractor.py`) com quebra antecipada de loop ao atingir ID conforme a API valida do id mais atual para o mais antigo, já persistido e suporte dinâmico às chaves `content` e `registros`.&#10;- Cria orquestrador `Sincronizador` (`sync_job.py`) para sincronização incremental de beneficiamentos, romaneios, empresas e safras.&#10;- Remove script legado `dados.py` após consolidação da camada de banco.&#10;&#10;Closes #5" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat(etl): implementa carga incremental via ultimo_id&#10;&#10;- Unifica criação de tabelas e persistência em `DatabaseManager` (`database.py`) e adiciona `obter_ultimo_id` com fallback para carga inicial.&#10;- Refatora `_buscar_paginado` (`extractor.py`) com quebra antecipada de loop ao atingir ID conforme a API valida do id mais atual para o mais antigo, já persistido e suporte dinâmico às chaves `content` e `registros`.&#10;- Cria orquestrador `Sincronizador` (`sync_job.py`) para sincronização incremental de beneficiamentos, romaneios, empresas e safras.&#10;- Remove script legado `dados.py` após consolidação da camada de banco.&#10;&#10;Closes #5" />
   </component>
 </project>

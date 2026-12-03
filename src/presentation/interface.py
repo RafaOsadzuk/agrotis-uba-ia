@@ -18,6 +18,7 @@ class Interface:
         """Metodo principal: Orquestra a ordem de execução da tela."""
         self._renderizar_cabecalho()
         self.chat.inicializar_sessao()
+        self._renderizar_sidebar()
         self._renderizar_historico()
         self._capturar_e_processar_input()
 
@@ -25,16 +26,31 @@ class Interface:
         st.title(self.titulo)
         st.write("Gestão inteligente e análise de dados para o seu negócio agrícola")
 
+    def _renderizar_sidebar(self):
+        with st.sidebar:
+            if st.button("Iniciar Novo Chat", use_container_width=True):
+                self.chat.criar_novo_chat()
+                st.rerun()
+
+            st.divider()
+
+            chat_ativo = self.chat.obter_chat_atual()
+            for chat_id, dados in self.chat.listar_chats().items():
+                tipo_botao = "primary" if chat_id == chat_ativo else "secondary"
+                if st.button(dados["titulo"], key=f"btn_{chat_id}", type=tipo_botao, use_container_width=True):
+                    self.chat.selecionar_chat(chat_id)
+                    st.rerun()
+
     def _renderizar_historico(self):
         # REDESENHO DO HISTÓRICO
-        for msg in st.session_state.messages:
+        for msg in self.chat.obter_mensagens():
             with st.chat_message(msg["role"]):
                 st.write(msg["content"])
 
             resultado = msg.get("resultado_bruto")
             colunas = msg.get("colunas")
 
-            # VALIDAÇÃO BLINDADA: Só repassa para o Pandas se forem listas reais
+            # VALIDAÇÃO BLINDADA: Só repassa para Pandas se forem listas reais
             if isinstance(resultado, list) and isinstance(colunas, list):
                 self.dashboard.exibir(resultado, colunas)
 
@@ -47,7 +63,7 @@ class Interface:
         # CAPTURA DE NOVA PERGUNTA
         if prompt := st.chat_input("Digite sua pergunta"):
             # 1. Salva e mostra a pergunta do usuário
-            st.session_state.messages.append({"role": "user", "content": prompt})
+            self.chat.adicionar_mensagem(role="user", content=prompt)
             with st.chat_message("user"):
                 st.write(prompt)
 
