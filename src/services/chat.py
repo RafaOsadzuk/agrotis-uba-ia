@@ -99,5 +99,18 @@ class ChatManager:
         if chat_id in chats:
             chats[chat_id]["titulo"] = titulo_limpo
 
+    def excluir_chat(self, chat_id: str):
 
+        #regra para exclusão permanente do chat
+        chats = st.session_state[self.chave_chats]
+        if chat_id in chats:
+            del chats[chat_id]
+        # fallback 1: se não existir nenhum chat, chama o metodo de criar um novo chat na mesma hora
+        if not chats:
+            self.criar_novo_chat()
+
+        # fallback 2: se estiver na tela do chat que vai apagar, ele joga para o primeiro chat da lista
+        else:
+            if chat_id == st.session_state[self.chave_atual]:
+                st.session_state[self.chave_atual] = next(iter(chats))
 
