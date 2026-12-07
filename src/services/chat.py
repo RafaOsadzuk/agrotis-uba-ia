@@ -1,4 +1,5 @@
 import streamlit as st
+import uuid
 
 class ChatManager:
     """
@@ -13,6 +14,7 @@ class ChatManager:
         if self.chave_chats not in st.session_state:
             st.session_state[self.chave_chats] = {
                 "chat_1": {
+                    "fixado": False,
                     "titulo": "Nova Análise",
                     "mensagens": []
                 }
@@ -45,8 +47,9 @@ class ChatManager:
         sessao_ativa["mensagens"].append(mensagem)
 
     def criar_novo_chat(self):
-        novo_id = f"chat_{len(st.session_state[self.chave_chats]) + 1}"
+        novo_id = f"chat_{uuid.uuid4().hex[:8]}"
         st.session_state[self.chave_chats][novo_id] = {
+            "fixado": False,
             "titulo": "Nova Análise",
             "mensagens": []
         }
@@ -56,8 +59,9 @@ class ChatManager:
         if chat_id in st.session_state[self.chave_chats]:
             st.session_state[self.chave_atual]= chat_id
 
-    def listar_chats(self) -> dict:
-        return st.session_state[self.chave_chats]
+    def listar_chats(self):
+       chats = st.session_state[self.chave_chats]
+       return dict(sorted(chats.items(), key=lambda item: item[1].get("fixado", False), reverse=True)) # lista os chats ordenados e retorna os fixados primeiro, depois os não fixados
 
     def obter_chat_atual(self) -> str:
         return st.session_state[self.chave_atual]
@@ -76,3 +80,24 @@ class ChatManager:
                 texto_contexto += f" {papel}: {conteudo}\n"
 
         return texto_contexto
+
+    def alterar_fixar_chat(self, chat_id: str):
+        chats = st.session_state[self.chave_chats]
+        if chat_id in st.session_state[self.chave_chats]:
+            chats[chat_id]["fixado"] = not chats[chat_id]["fixado", False]
+
+    def renomear_chat(self, chat_id: str, novo_titulo: str):
+        if not novo_titulo:
+            return
+
+        titulo_limpo = novo_titulo.strip()
+
+        if not titulo_limpo:
+            return
+
+        chats = st.session_state[self.chave_chats]
+        if chat_id in chats:
+            chats[chat_id]["titulo"] = titulo_limpo
+
+
+
