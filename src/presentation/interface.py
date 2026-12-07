@@ -37,7 +37,7 @@ class Interface:
             chat_ativo = self.chat.obter_chat_atual()
             for chat_id, dados in self.chat.listar_chats().items():
                 with st.container(key=f"row_{chat_id}"):
-                    col_chat, col_menu = st.columns([0.82, 0.18], vertical_alignment="center")
+                    col_chat, col_menu = st.columns([0.76, 0.24], gap="small", vertical_alignment="center")
 
                     with col_chat:
 
@@ -51,7 +51,7 @@ class Interface:
                             st.rerun()
 
                     with col_menu:
-                        with st.popover("⋮", use_container_width=True):
+                        with st.popover("", icon=":material/more_vert:" ,use_container_width=True):
                             texto_pin = "Desafixar" if titulo_fixo else "📌 Fixar"
                             if st.button(texto_pin, key=f"pin_{chat_id}", use_container_width=True):
                                 self.chat.alterar_fixar_chat(chat_id)

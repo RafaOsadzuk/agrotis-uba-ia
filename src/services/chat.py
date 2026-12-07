@@ -84,7 +84,7 @@ class ChatManager:
     def alterar_fixar_chat(self, chat_id: str):
         chats = st.session_state[self.chave_chats]
         if chat_id in st.session_state[self.chave_chats]:
-            chats[chat_id]["fixado"] = not chats[chat_id]["fixado", False]
+            chats[chat_id]["fixado"] = not chats[chat_id].get("fixado", False)
 
     def renomear_chat(self, chat_id: str, novo_titulo: str):
         if not novo_titulo:
