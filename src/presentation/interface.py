@@ -36,10 +36,40 @@ class Interface:
 
             chat_ativo = self.chat.obter_chat_atual()
             for chat_id, dados in self.chat.listar_chats().items():
-                tipo_botao = "primary" if chat_id == chat_ativo else "secondary"
-                if st.button(dados["titulo"], key=f"btn_{chat_id}", type=tipo_botao, use_container_width=True):
-                    self.chat.selecionar_chat(chat_id)
-                    st.rerun()
+                with st.container(key=f"row_{chat_id}"):
+                    col_chat, col_menu = st.columns([0.82, 0.18], vertical_alignment="center")
+
+                    with col_chat:
+
+                        titulo_fixo = dados.get("fixado")
+                        prefixo = " 📌" if titulo_fixo else ""
+                        titulo_botao = f"{dados.get('titulo', 'Sem título')}{prefixo}"
+                        tipo_botao = "primary" if chat_id == chat_ativo else "secondary"
+
+                        if st.button(titulo_botao, key=f"btn_{chat_id}", type=tipo_botao, use_container_width=True):
+                            self.chat.selecionar_chat(chat_id)
+                            st.rerun()
+
+                    with col_menu:
+                        with st.popover("⋮", use_container_width=True):
+                            texto_pin = "Desafixar" if titulo_fixo else "📌 Fixar"
+                            if st.button(texto_pin, key=f"pin_{chat_id}", use_container_width=True):
+                                self.chat.alterar_fixar_chat(chat_id)
+                                st.rerun()
+
+                            renomear = st.text_input("Renomear", value=dados.get("titulo", ""), key=f"input_{chat_id}")
+                            if st.button("Salvar", key=f"save_{chat_id}", use_container_width=True):
+                                self.chat.renomear_chat(chat_id, renomear)
+                                st.rerun()
+
+                            st.divider()
+                            if st.button("Excluir", key=f"del_{chat_id}", use_container_width=True):
+                                self.chat.excluir_chat(chat_id)
+                                st.rerun()
+
+
+
+
 
     def _renderizar_historico(self):
         # REDESENHO DO HISTÓRICO
