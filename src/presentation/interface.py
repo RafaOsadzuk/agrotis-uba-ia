@@ -67,12 +67,9 @@ class Interface:
                                 self.chat.excluir_chat(chat_id)
                                 st.rerun()
 
-
-
-
-
     def _renderizar_historico(self):
         # REDESENHO DO HISTÓRICO
+        print(st.write("Mensagens na sessão:", len(self.chat.obter_mensagens())))
         for msg in self.chat.obter_mensagens():
             with st.chat_message(msg["role"]):
                 st.write(msg["content"])
