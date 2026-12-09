@@ -9,7 +9,7 @@ description = "Assistente inteligente e análise de dados agrícolas"
 requires-python = ">=3.11"
 dependencies = [
     "requests",
-    "google-generativeai",
+    "google-genai",
     "streamlit",
     "pandas",
     "python-dotenv",
