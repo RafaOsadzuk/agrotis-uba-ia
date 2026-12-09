@@ -1,5 +1,5 @@
 import sqlite3 as sql
-
+from pathlib import Path
 
 
 class DatabaseManager:
@@ -11,6 +11,7 @@ class DatabaseManager:
         self.caminho_banco = caminho_banco
 
     def _conectar_banco(self):
+        Path(self.caminho_banco).parent.mkdir(parents=True, exist_ok=True)
         return sql.connect(self.caminho_banco)
 
 
