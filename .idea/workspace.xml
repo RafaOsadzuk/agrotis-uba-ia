@@ -4,8 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0f0a6b71-8892-45f7-ab85-113a4a724892" name="Changes" comment="">
+    <list default="true" id="0f0a6b71-8892-45f7-ab85-113a4a724892" name="Changes" comment="atualizando o toml">
+      <change afterPath="$PROJECT_DIR$/src/services/telemetria.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/tests/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/tests/teste_telemetria.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/agrotis-uba-ia.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/core/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/config.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/infra/database.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/infra/database.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/agent.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/agent.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/teste_agente.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/tests/teste_agente.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/teste_conexao.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/tests/teste_conexao.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,7 +33,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="feature" />
+        <entry key="$PROJECT_DIR$" value="master" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -51,30 +62,33 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.agent.executor&quot;: &quot;Run&quot;,
-    &quot;Python.app.executor&quot;: &quot;Run&quot;,
-    &quot;Python.extractor.executor&quot;: &quot;Run&quot;,
-    &quot;Python.teste_agente.executor&quot;: &quot;Run&quot;,
-    &quot;Python.teste_conexao.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/py/agrotis-uba-ia&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.agent.executor": "Run",
+    "Python.app.executor": "Run",
+    "Python.database.executor": "Run",
+    "Python.extractor.executor": "Run",
+    "Python.teste_agente.executor": "Run",
+    "Python.teste_conexao.executor": "Run",
+    "Python.teste_telemetria.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "issue/10-telemtria",
+    "last_opened_file_path": "C:/py/agrotis-uba-ia",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\py\agrotis-uba-ia" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\py\agrotis-uba-ia\src\tests" />
       <recent name="C:\py\agrotis-uba-ia\src\services" />
       <recent name="C:\py\agrotis-uba-ia\src\infra" />
       <recent name="C:\py\agrotis-uba-ia\src\core" />
@@ -208,7 +222,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795617623697</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="atualizando o toml">
+      <option name="closed" value="true" />
+      <created>1796832308154</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1796832308154</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -238,6 +260,7 @@
     <MESSAGE value="refactor: migração para arquitetura em camadas e histórico de contexto da IA&#10;&#10;Este commit reestrutura o projeto de um monolito Streamlit para uma Arquitetura em Camadas (Presentation, Services, Infra, Core), visando escalabilidade para integrações futuras (Issue 6), e implementa a memória conversacional do agente (Issue 4).&#10;&#10;Mudanças Arquiteturais (Issue 6):&#10;- `app.py`: Limpo e transformado exclusivamente em Entry Point (inicializador).&#10;- `src/presentation/interface.py`: Refatoração do método `renderizar` em métodos privados auxiliares (`_processar_resposta_assistente`, etc). Remoção de regras de negócio, loops manuais de estado e acesso direto ao banco de dados da camada visual.&#10;- `src/infra/database.py`: Criação do `DatabaseManager` contendo o método `executar_query` para isolar o uso do SQLite e garantir o fecho seguro de conexões (try/finally).&#10;- `src/infra/repository.py`: Isolamento do código de DDL (criação de tabelas) e ETL (`salvar_dados`) do banco de dados, separando operações de escrita/carga das operações de leitura da interface.&#10;&#10;Features e Serviços (Issue 4):&#10;- `src/services/chat.py`: Criação do `ChatManager` para gerir de forma isolada e segura o `st.session_state`. Adicionado método `obter_contexto_recente()` para fatiar as últimas mensagens.&#10;- `src/services/agent.py`: Atualização dos métodos `traduzir_para_sql` e `gerar_resposta_natural` para receberem e injetarem o `historico` no prompt do Gemini.&#10;&#10;Correções (Bug Fixes):&#10;- fix(agent): Correção de erro de sintaxe no cálculo de fallback (`time.sleep(2 * (tentativa + 1))`).&#10;- fix(agent): Correção da ordem de parâmetros (parâmetros opcionais movidos para o final da assinatura).&#10;- fix(interface): Resolução de alertas de 'Unresolved reference' e 'UnboundLocalError' no PyCharm através da inicialização prévia de variáveis (`query_sql`, `resultado_bruto`, etc) antes do bloco try/except.&#10;- fix(interface): Importação e instanciação correta de `self.db = DatabaseManager()` no construtor.&#10;&#10;Relacionado a: #4, #6" />
     <MESSAGE value="Ajustando a exibição dos dashboards ou KPIs." />
     <MESSAGE value="feat(etl): implementa carga incremental via ultimo_id&#10;&#10;- Unifica criação de tabelas e persistência em `DatabaseManager` (`database.py`) e adiciona `obter_ultimo_id` com fallback para carga inicial.&#10;- Refatora `_buscar_paginado` (`extractor.py`) com quebra antecipada de loop ao atingir ID conforme a API valida do id mais atual para o mais antigo, já persistido e suporte dinâmico às chaves `content` e `registros`.&#10;- Cria orquestrador `Sincronizador` (`sync_job.py`) para sincronização incremental de beneficiamentos, romaneios, empresas e safras.&#10;- Remove script legado `dados.py` após consolidação da camada de banco.&#10;&#10;Closes #5" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat(etl): implementa carga incremental via ultimo_id&#10;&#10;- Unifica criação de tabelas e persistência em `DatabaseManager` (`database.py`) e adiciona `obter_ultimo_id` com fallback para carga inicial.&#10;- Refatora `_buscar_paginado` (`extractor.py`) com quebra antecipada de loop ao atingir ID conforme a API valida do id mais atual para o mais antigo, já persistido e suporte dinâmico às chaves `content` e `registros`.&#10;- Cria orquestrador `Sincronizador` (`sync_job.py`) para sincronização incremental de beneficiamentos, romaneios, empresas e safras.&#10;- Remove script legado `dados.py` após consolidação da camada de banco.&#10;&#10;Closes #5" />
+    <MESSAGE value="atualizando o toml" />
+    <option name="LAST_COMMIT_MESSAGE" value="atualizando o toml" />
   </component>
 </project>

@@ -13,7 +13,7 @@ def teste_agente():
 
     try:
         print("💾 Executando no banco de dados...")
-        conexao = sql.connect("data/teste.db")
+        conexao = sql.connect("../../data/teste.db")
         cursor = conexao.cursor()
 
         cursor.execute(query_gerada)

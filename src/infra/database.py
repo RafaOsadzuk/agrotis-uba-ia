@@ -1,4 +1,5 @@
 import sqlite3 as sql
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 
@@ -124,6 +125,26 @@ class DatabaseManager:
                     id_beneficiamento INTEGER,
                     nome_beneficiamento TEXT,
                     rolinhos_consumidos INTEGER             
+                );
+                
+                CREATE TABLE IF NOT EXISTS TELEMETRIA_IA (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    data_hora TEXT,
+                    id_sessao TEXT,
+                    modelo_usado TEXT,
+                    thinking_level TEXT,
+                    complexidade TEXT,
+                    qtd_chamadas INTEGER,
+                    tokens_entrada INTEGER,
+                    tokens_cache INTEGER,
+                    tokens_saida INTEGER,
+                    tokens_thinking INTEGER,
+                    tokens_total INTEGER,
+                    linhas_retornadas_sql INTEGER,
+                    custo_usd REAL,
+                    custo_brl REAL,
+                    tempo_resposta_s REAL,
+                    tempo_manual_uba_s REAL
                 );
                 """
 
@@ -261,3 +282,56 @@ class DatabaseManager:
 
         conn.commit()
         conn.close()
+
+    def registrar_telemetria(self, dados):
+        data_atual = dados.get("data_hora")
+
+        if not data_atual:
+            fuso = timezone(timedelta(hours=-3))
+            data_atual = datetime.now(fuso).strftime("%Y-%m-%d %H:%M:%S")
+
+        query_telemetria = '''INSERT INTO TELEMETRIA_IA (data_hora,
+                    id_sessao,
+                    modelo_usado,
+                    thinking_level,
+                    complexidade,
+                    qtd_chamadas,
+                    tokens_entrada,
+                    tokens_cache,
+                    tokens_saida,
+                    tokens_thinking,
+                    tokens_total,
+                    linhas_retornadas_sql,
+                    custo_usd,
+                    custo_brl,
+                    tempo_resposta_s,
+                    tempo_manual_uba_s) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'''
+
+        valores = (
+            data_atual,
+            dados.get("id_sessao") or "",
+            dados.get("modelo_usado") or "desconhecido",
+            dados.get("thinking_level"),
+            dados.get("complexidade") or "nao_classificada",
+            dados.get("qtd_chamadas") or 0,
+            dados.get("tokens_entrada") or 0,
+            dados.get("tokens_cache") or 0,
+            dados.get("tokens_saida") or 0,
+            dados.get("tokens_thinking") or 0,
+            dados.get("tokens_total") or 0,
+            dados.get("linhas_retornadas_sql") or 0,
+            dados.get("custo_usd") or 0.0,
+            dados.get("custo_brl") or 0.0,
+            dados.get("tempo_resposta_s") or 0.0,
+            dados.get("tempo_manual_uba_s"),
+        )
+
+        conn = self._conectar_banco()
+        cursor = conn.cursor()
+
+        cursor.execute(query_telemetria, valores)
+
+        try:
+            conn.commit()
+        finally:
+            conn.close()

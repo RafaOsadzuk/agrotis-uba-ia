@@ -1,7 +1,9 @@
 from google import genai
 from google.genai import types
 from src.core.config import TOkEN_IA
+from src.services.telemetria import extrair_uso_tokens, calcular_custo
 import time
+
 
 class AgenteIA:
     def __init__(self):
@@ -11,7 +13,8 @@ class AgenteIA:
             "gemini-3.6-flash",
             "gemini-3.5-flash-lite",
             "gemini-3.8-flash",
-            "gemini-3.1-flash-lite"
+            "gemini-3.1-flash-lite",
+            "gemini-4-hydrogen"
         ]
         # instruções para a IA gerar a consulta
         self.instrucoes_sistema = """
@@ -100,7 +103,7 @@ class AgenteIA:
                 );
                  """
 
-    def traduzir_para_sql(self, pergunta_usuario: str, historico: str = "") -> str:
+    def traduzir_para_sql(self, pergunta_usuario: str, historico: str = "") -> tuple[str, dict | None]:
         # itera sobre os modelos de ia que deixei disponivel para uso.
 
         prompt_com_contexto = f"""
@@ -110,8 +113,10 @@ class AgenteIA:
 
                 PERGUNTA DO USUÁRIO: {pergunta_usuario}
                 """
+        inicio = time.perf_counter()
         for modelo in self.modelos_disponiveis:
-            #realiza apenas 3 tentativas, para não exceder os tokens
+
+            # realiza apenas 3 tentativas, para não exceder os tokens
             for tentativa in range(3):
 
                 try:
@@ -125,7 +130,10 @@ class AgenteIA:
                         )
                     )
                     print(f"✅ SQL gerado com sucesso pelo modelo: {modelo}")
-                    return resposta.text.strip()
+                    tempo_s = time.perf_counter() - inicio
+                    metricas = self._montar_metricas_chamada(resposta, modelo, tempo_s)
+                    return resposta.text.strip(), metricas
+
                 except Exception as e:
                     # Se atingir a cota (429), avisa no console e faz break para ir ao PRÓXIMO modelo
                     if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
@@ -142,7 +150,8 @@ class AgenteIA:
         # Só atinge esta linha se TODOS os modelos do loop falharem
         raise Exception("Todas as cotas de modelos foram excedidas ou estão indisponíveis no momento.")
 
-    def gerar_resposta_natural(self, pergunta: str, query_sql: str, resultado_db, historico: str = "") -> str:
+    def gerar_resposta_natural(self, pergunta: str, query_sql: str, resultado_db, historico: str = "") -> tuple[
+        str, dict | None]:
         # prompt com os detalhes das respostas
         prompt_resposta = f"""
         Você é um um Analista de Dados Agrícolas da Agrotis. Ao explicar os resultados extraídos da base de dados, obedeça estritamente a estas regras de comunicação:
@@ -164,9 +173,12 @@ class AgenteIA:
         2. Se o resultado for vazio, [(None,)], ou 0, responda educadamente que não foram encontrados registros para esta busca.
         3. NUNCA mostre o código SQL para o usuário nesta resposta final.
         """
+
+        inicio = time.perf_counter()
+
         # intera sobre os modelos que disponibilizei ao uso
         for modelo in self.modelos_disponiveis:
-        # faz 3 tentativas para não exceder uso de token
+            # faz 3 tentativas para não exceder uso de token
             for tentativa in range(3):
                 try:
                     # configurações da IA para realizar a resposta
@@ -176,7 +188,9 @@ class AgenteIA:
                         config=types.GenerateContentConfig(temperature=0.3)
                     )
                     print(f"✅ Resposta gerada com sucesso pelo modelo: {modelo}")
-                    return resposta.text.strip()
+                    tempo_s = time.perf_counter() - inicio
+                    metricas = self._montar_metricas_chamada(resposta, modelo, tempo_s)
+                    return resposta.text.strip(), metricas
                 except Exception as e:
                     if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
                         print(f"⚠️ Cota esgotada para {modelo}. Alternando modelo...")
@@ -188,4 +202,21 @@ class AgenteIA:
 
                     raise e
 
-        return "Não foi possível formatar a resposta no momento devido à limitação de cota dos modelos."
+        return "Não foi possível formatar a resposta no momento devido à limitação de cota dos modelos.", None
+
+    def _montar_metricas_chamada(self, resposta, modelo: str, tempo_s: float) -> dict:
+
+        uso_tokens = extrair_uso_tokens(resposta)
+        custo_usd, custo_brl = calcular_custo(uso_tokens, modelo)
+
+        dados = {
+            "modelo_usado": modelo,
+            "thinking_level": None,
+            "qtd_chamadas": 1,
+            **uso_tokens,
+            "custo_usd": custo_usd,
+            "custo_brl": custo_brl,
+            "tempo_resposta_s": tempo_s
+        }
+
+        return dados
